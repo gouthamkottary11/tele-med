@@ -1,0 +1,269 @@
+/* Dashboard styles */
+.dash-page {
+  font-family: "Inter", system-ui, sans-serif;
+  min-height: 100vh;
+  background: #060b14;
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: #0b1221;
+  border-bottom: 1px solid #1e293b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.dash-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.25rem;
+  color: #f1f5f9;
+}
+.dash-logo svg { width: 34px; height: 34px; }
+.dash-logo strong {
+  background: linear-gradient(90deg, #06b6d4, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dash-user { display: flex; align-items: center; gap: 0.75rem; }
+
+.dash-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0891b2, #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.dash-user__info { display: flex; flex-direction: column; gap: 2px; }
+.dash-user__name { font-size: 0.875rem; font-weight: 600; color: #e2e8f0; }
+
+.dash-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 7px;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.dash-badge--patient  { background: rgba(6,182,212,0.15);  color: #06b6d4; }
+.dash-badge--doctor   { background: rgba(124,58,237,0.15); color: #a78bfa; }
+.dash-badge--admin    { background: rgba(245,158,11,0.15); color: #fbbf24; }
+
+.dash-logout-btn {
+  background: none;
+  border: 1.5px solid #1e293b;
+  border-radius: 9px;
+  padding: 0.45rem;
+  color: #475569;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+.dash-logout-btn:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.08); }
+.dash-logout-btn svg { width: 18px; height: 18px; }
+
+.dash-main { flex: 1; padding: 3rem 2rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+.dash-welcome { margin-bottom: 2.5rem; }
+.dash-welcome h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.dash-welcome p  { color: #64748b; font-size: 1rem; }
+.dash-welcome strong { color: #06b6d4; }
+
+.admin-quick-access {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  border-radius: 16px;
+}
+
+.admin-status h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.admin-status p { font-size: 0.9rem; color: #94a3b8; }
+
+.admin-center-btn {
+  background: #06b6d4;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.admin-center-btn:hover { transform: scale(1.02); background: #0891b2; }
+
+.dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+.dash-card {
+  background: #0b1221;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+  cursor: pointer;
+}
+.dash-card:hover {
+  border-color: var(--card-color);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3), 0 0 0 1px var(--card-color);
+}
+
+.dash-card__icon { font-size: 2rem; }
+.dash-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; }
+.dash-card p  { font-size: 0.875rem; color: #64748b; line-height: 1.6; flex: 1; }
+
+.dash-card__btn {
+  background: none;
+  border: none;
+  color: var(--card-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  width: fit-content;
+  transition: gap 0.2s;
+}
+.dash-card__btn:hover { text-decoration: underline; }
+
+/* 📜 Health Record History */
+.dash-history {
+  margin-top: 4rem;
+  background: #0b1221;
+  border: 1px solid #1e293b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.dash-history__header {
+  padding: 1.5rem 2rem;
+  background: rgba(30, 41, 59, 0.3);
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dash-history__header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.dash-history__header button {
+  background: none;
+  border: none;
+  color: #06b6d4;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dash-history__list {
+  padding: 1rem;
+}
+
+.dash-history__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1rem;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+
+.dash-history__item:hover {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+.item-main {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.item-date {
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  min-width: 60px;
+}
+
+.item-info h4 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.item-info p {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.item-urgency {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+}
+
+.urgency-low { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+.urgency-medium { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+.urgency-high { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+.dash-history__empty {
+  padding: 3rem;
+  text-align: center;
+}
+
+.dash-history__empty p {
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.dash-history__empty button {
+  background: #06b6d4;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

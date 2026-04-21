@@ -1,0 +1,118 @@
+.booking-page {
+  min-height: 100vh;
+  background: #060b14;
+  color: #f1f5f9;
+  padding: 4rem 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.booking-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.booking-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.booking-header h1 {
+  font-size: 2rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.booking-header p {
+  color: #64748b;
+}
+
+.doctor-summary-card {
+  background: #0b1221;
+  border: 1px solid #1e293b;
+  border-radius: 15px;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.booking-form {
+  background: #0b1221;
+  border: 1px solid #1e293b;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  background: #060b14;
+  border: 1.5px solid #1e293b;
+  padding: 0.8rem;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+}
+
+.booking-summary {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #111827;
+  border-radius: 12px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.summary-row.total {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #1e293b;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #06b6d4, #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3);
+}
+
+.confirm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #060b14;
+}

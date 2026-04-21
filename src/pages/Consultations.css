@@ -1,0 +1,125 @@
+.history-page {
+  min-height: 100vh;
+  background: #060b14;
+  color: #f1f5f9;
+  padding: 4rem 1.5rem;
+}
+
+.history-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.history-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.success-banner {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  animation: slideIn 0.3s ease-out;
+}
+
+.success-banner .icon { font-size: 1.5rem; }
+.success-banner h4 { margin-bottom: 0.25rem; color: #10b981; }
+.success-banner p { font-size: 0.9rem; color: #94a3b8; }
+.close-btn { background: none; border: none; color: #64748b; font-size: 1.5rem; cursor: pointer; margin-left: auto; }
+
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.session-card {
+  background: #0b1221;
+  border: 1px solid #1e293b;
+  border-radius: 15px;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.session-main {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.doc-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #06b6d4;
+  overflow: hidden;
+}
+
+.doc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.status-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.status-tag.pending { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+.status-tag.confirmed { background: rgba(6, 182, 212, 0.2); color: #06b6d4; }
+.status-tag.completed { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+
+.session-info h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.session-info .spec { font-size: 0.85rem; color: #06b6d4; font-weight: 600; margin-bottom: 0.5rem; }
+.session-info .time { font-size: 0.875rem; color: #64748b; }
+
+.join-btn {
+  background: #06b6d4;
+  color: white;
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.join-btn:hover { background: #0891b2; }
+
+.view-btn.disabled {
+  background: #1e293b;
+  color: #64748b;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 5rem 0;
+}
+
+.find-btn {
+  margin-top: 1.5rem;
+  background: #06b6d4;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
