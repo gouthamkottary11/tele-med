@@ -10,7 +10,7 @@ import adminRoutes from "./routes/adminRoutes.js";
 import chatbotRoutes from "./routes/chatbotRoutes.js";
 
 // ─── Connect to MongoDB ────────────────────────────────────
-connectDB();
+await connectDB();
 
 
 const app = express();

@@ -22,9 +22,27 @@ const Login = () => {
       await login(email, password, role);
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed. Please check your credentials.");
-    } finally {
-      setLoading(false);
+      const response = err.response?.data;
+      
+      // Handle role mismatch - auto-correct and retry
+      if (err.response?.status === 403 && response?.actualRole && response?.message?.includes("registered as a")) {
+        setError(`Your account is a ${response.actualRole}. Switching role...`);
+        setRole(response.actualRole);
+        
+        // Retry login with correct role after a brief delay
+        setTimeout(async () => {
+          try {
+            await login(email, password, response.actualRole);
+            navigate(from, { replace: true });
+          } catch (retryErr) {
+            setError(retryErr.response?.data?.message || "Login failed. Please try again.");
+            setLoading(false);
+          }
+        }, 1000);
+      } else {
+        setError(response?.message || "Login failed. Please check your credentials.");
+        setLoading(false);
+      }
     }
   };
 

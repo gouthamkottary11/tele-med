@@ -8,7 +8,7 @@ import Doctor from "../models/Doctor.js";
  */
 export const bookConsultation = async (req, res) => {
   try {
-    const { doctorId, symptomHistoryId, type, scheduledAt, amount } = req.body;
+    const { doctorId, symptomHistoryId, type, scheduledAt } = req.body;
 
     if (!doctorId || !scheduledAt) {
       return res.status(400).json({ success: false, message: "Doctor and schedule time are required" });
@@ -33,7 +33,7 @@ export const bookConsultation = async (req, res) => {
       scheduledAt,
       meetingLink,
       payment: {
-        amount: amount || doctor.consultationFee,
+        amount: doctor.consultationFee,
         status: "pending" // In real app, this would be "paid" after gateway success
       }
     });

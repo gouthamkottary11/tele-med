@@ -102,7 +102,7 @@ const AdminPanel = () => {
             <table className="admin-table">
               <thead>
                 <tr>
-                  {activeTab === "doctors" && <><th>Name</th><th>Specialization</th><th>Actions</th></>}
+                  {activeTab === "doctors" && <><th>Name</th><th>Specialization</th><th>Fee</th><th>Actions</th></>}
                   {activeTab === "users" && <><th>Name</th><th>Email</th><th>Joined</th></>}
                   {activeTab === "consultations" && <><th>Patient</th><th>Doctor</th><th>Date</th></>}
                 </tr>
@@ -114,6 +114,7 @@ const AdminPanel = () => {
                       <>
                         <td>{item.name}</td>
                         <td>{item.specialization}</td>
+                        <td>INR {Number(item.consultationFee || 0).toLocaleString("en-IN")}</td>
                         <td><button className="del-btn" onClick={() => handleDeleteDoctor(item._id)}>Delete</button></td>
                       </>
                     )}

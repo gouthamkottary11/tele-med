@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import SymptomChecker from "./pages/SymptomChecker";
 import DoctorList from "./pages/DoctorList";
 import BookConsultation from "./pages/BookConsultation";
+import BookingConfirmation from "./pages/BookingConfirmation";
 import Consultations from "./pages/Consultations";
 import AdminPanel from "./pages/AdminPanel";
 
@@ -51,10 +52,19 @@ function App() {
           />
 
           <Route
-            path="/book-consultation/:doctorId"
+            path="/book-consultation/:doctorName"
             element={
               <ProtectedRoute roles={["patient"]}>
                 <BookConsultation />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/booking-confirmation"
+            element={
+              <ProtectedRoute roles={["patient"]}>
+                <BookingConfirmation />
               </ProtectedRoute>
             }
           />

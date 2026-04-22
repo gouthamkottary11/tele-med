@@ -27,6 +27,18 @@ const sanitizeDoctor = (doctor) => ({
   createdAt: doctor.createdAt,
 });
 
+const isDatabaseUnavailable = (error) =>
+  error.name === "MongoServerSelectionError" ||
+  error.name === "MongoNetworkError" ||
+  error?.cause?.name === "MongoNetworkError";
+
+const sendDatabaseUnavailable = (res) =>
+  res.status(503).json({
+    success: false,
+    message:
+      "Database unavailable. Please check your MongoDB connection and try again.",
+  });
+
 // ─────────────────────────────────────────────────────────────
 // @desc    Register a new patient OR doctor
 // @route   POST /api/auth/register
@@ -94,6 +106,10 @@ export const register = async (req, res) => {
     });
   } catch (error) {
     // Mongoose validation errors → readable list
+    if (isDatabaseUnavailable(error)) {
+      return sendDatabaseUnavailable(res);
+    }
+
     if (error.name === "ValidationError") {
       const messages = Object.values(error.errors).map((e) => e.message);
       return res.status(400).json({ success: false, message: messages.join(". ") });
@@ -118,11 +134,19 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password, role = "patient" } = req.body;
+    const allowedRoles = ["patient", "doctor", "admin"];
 
     if (!email || !password) {
       return res
         .status(400)
         .json({ success: false, message: "Email and password are required" });
+    }
+
+    if (!allowedRoles.includes(role)) {
+      return res.status(400).json({
+        success: false,
+        message: "Role must be patient, doctor, or admin",
+      });
     }
 
     // ── DOCTOR login ──
@@ -155,13 +179,25 @@ export const login = async (req, res) => {
       });
     }
 
-    // ── PATIENT login ──
+    // ── PATIENT / ADMIN login ──
+    // Query by email only, then verify the user's actual role matches
     const user = await User.findOne({ email }).select("+password");
 
     if (!user || !(await user.comparePassword(password))) {
       return res
         .status(401)
         .json({ success: false, message: "Invalid email or password" });
+    }
+
+    // If user is trying to login with a different role than their account, deny
+    if (user.role !== role) {
+      return res
+        .status(403)
+        .json({ 
+          success: false, 
+          message: `Your account is registered as a ${user.role}. Please select the correct role.`,
+          actualRole: user.role 
+        });
     }
 
     if (!user.isActive) {
@@ -183,7 +219,11 @@ export const login = async (req, res) => {
     });
   } catch (error) {
     console.error("Login error:", error);
-    res.status(500).json({ success: false, message: "Server error — please try again" });
+    if (isDatabaseUnavailable(error)) {
+      return sendDatabaseUnavailable(res);
+    }
+
+    res.status(500).json({ success: false, message: "Server error - please try again" });
   }
 };
 

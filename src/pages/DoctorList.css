@@ -30,6 +30,31 @@
   font-size: 1.1rem;
 }
 
+.recommended-specialist-banner {
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  border-radius: 8px;
+  background: rgba(124, 58, 237, 0.12);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.recommended-specialist-banner span {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recommended-specialist-banner strong {
+  color: #f1f5f9;
+  font-size: 1rem;
+}
+
 /* 🔍 FILTERS */
 .filters-section {
   background: #0b1221;
@@ -191,6 +216,33 @@
   font-weight: 600;
 }
 
+.detail-item .fee-value {
+  color: #10b981;
+}
+
+.doctor-payment-row {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.doctor-payment-row span {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.doctor-payment-row strong {
+  color: #34d399;
+  font-size: 1.1rem;
+}
+
 .consult-btn {
   background: linear-gradient(135deg, #06b6d4, #7c3aed);
   color: white;
@@ -234,5 +286,6 @@
 
 @media (max-width: 768px) {
   .filters-section { grid-template-columns: 1fr; }
+  .recommended-specialist-banner { align-items: flex-start; flex-direction: column; }
   .doctors-header h1 { font-size: 2rem; }
 }

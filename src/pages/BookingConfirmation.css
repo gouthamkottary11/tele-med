@@ -1,0 +1,311 @@
+.confirmation-page {
+  min-height: 100vh;
+  background: #060b14;
+  color: #f1f5f9;
+  padding: 2rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.confirmation-container {
+  width: 100%;
+  max-width: 700px;
+}
+
+.confirmation-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: slideDown 0.6s ease;
+}
+
+.success-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: scaleIn 0.5s ease;
+}
+
+.confirmation-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #06b6d4, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.confirmation-header p {
+  font-size: 1.1rem;
+  color: #94a3b8;
+}
+
+.confirmation-card {
+  background: #0b1221;
+  border: 1.5px solid #1e293b;
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 20px 60px rgba(6, 182, 212, 0.1);
+}
+
+.confirmation-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #e2e8f0;
+}
+
+.detail-group {
+  margin-bottom: 1.5rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #1e293b;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row .label {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-row .value {
+  color: #e2e8f0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.detail-row .value.fee {
+  color: #34d399;
+  font-size: 1.2rem;
+}
+
+.detail-row .value.status-confirmed {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.divider {
+  border: none;
+  border-top: 1.5px solid #1e293b;
+  margin: 1.5rem 0;
+}
+
+.meet-section {
+  background: linear-gradient(135deg, #0d1b2e 0%, #0b1221 100%);
+  border: 1.5px solid rgba(6, 182, 212, 0.3);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.meet-section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #06b6d4;
+}
+
+.meet-section p {
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+}
+
+.meet-link-box {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.meet-input {
+  flex: 1;
+  background: #060b14;
+  border: 1.5px solid #1e293b;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  color: #06b6d4;
+  font-size: 0.85rem;
+  font-family: monospace;
+  word-break: break-all;
+  outline: none;
+}
+
+.copy-btn {
+  background: #1e293b;
+  border: 1.5px solid #1e293b;
+  color: #94a3b8;
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.join-meeting-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #06b6d4, #7c3aed);
+  color: white;
+  padding: 1.2rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
+}
+
+.join-meeting-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(6, 182, 212, 0.4);
+}
+
+.info-section {
+  background: #111827;
+  border: 1.5px solid #1e293b;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.info-section h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  color: #e2e8f0;
+}
+
+.info-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-section li {
+  padding: 0.75rem 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+  border-bottom: 1px solid #1e293b;
+}
+
+.info-section li:last-child {
+  border-bottom: none;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.view-consultations-btn,
+.back-dashboard-btn {
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-consultations-btn {
+  background: linear-gradient(135deg, #06b6d4, #7c3aed);
+  color: white;
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
+}
+
+.view-consultations-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(6, 182, 212, 0.4);
+}
+
+.back-dashboard-btn {
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1.5px solid #1e293b;
+}
+
+.back-dashboard-btn:hover {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .confirmation-container {
+    max-width: 100%;
+  }
+
+  .confirmation-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .confirmation-card,
+  .meet-section,
+  .info-section {
+    padding: 1.5rem;
+  }
+
+  .meet-link-box {
+    flex-direction: column;
+  }
+
+  .copy-btn {
+    width: 100%;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .detail-row .value {
+    text-align: left;
+  }
+}

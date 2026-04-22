@@ -56,6 +56,18 @@ const SymptomChecker = () => {
     }
   };
 
+  const handleFindSpecialist = () => {
+    const params = new URLSearchParams({
+      specialization: result.recommendedSpecialist,
+    });
+
+    if (result._id) {
+      params.set("symptomHistoryId", result._id);
+    }
+
+    navigate(`/doctors?${params.toString()}`);
+  };
+
   return (
     <div className="symptom-page">
       <div className="symptom-container">
@@ -172,7 +184,10 @@ const SymptomChecker = () => {
                   <div className="condition-card specialist">
                     <span className="label">Recommended Specialist</span>
                     <h4>{result.recommendedSpecialist}</h4>
-                    <button className="book-btn" onClick={() => navigate("/doctors")}>Find {result.recommendedSpecialist} →</button>
+                    <p>Choose a doctor, review their fee, and book a consultation.</p>
+                    <button className="book-btn" onClick={handleFindSpecialist}>
+                      Book {result.recommendedSpecialist} Consultation
+                    </button>
                   </div>
                 </div>
               </section>
